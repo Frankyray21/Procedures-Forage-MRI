@@ -5394,6 +5394,8 @@
     return /iphone|ipad|ipod/i.test(ua) ||
       (/(macintosh)/i.test(ua) && 'ontouchend' in document); // iPadOS se fait passer pour Mac
   }
+  // Lien permanent vers l'APK OFFICIEL (release apk-latest, cf. build-apk.yml).
+  var APK_URL = 'https://github.com/Frankyray21/Procedures-Forage-MRI/releases/download/apk-latest/procedures-mri.apk';
   function doInstall() {
     if (deferredPrompt) {
       deferredPrompt.prompt();
@@ -5422,7 +5424,8 @@
       '<div class="offcard install"><span class="offic">' + INSTALL_ICON + '</span>' +
       '<div class="offtxt"><b>App Android — tout le contenu intégré</b>' +
       '<span>Fiches, images, PDF et quiz DANS l\'app : garanti sous terre, rien à télécharger ni à surveiller.</span></div>' +
-      '<a class="btn" href="apk.html">Voir comment l\'installer</a></div>';
+      '<span class="apk-acts"><a class="btn" href="' + APK_URL + '" download>⬇ Télécharger l\'APK</a>' +
+      '<a class="btn ghost" href="apk.html">Comment l\'installer</a></span></div>';
     box.innerHTML = apkCard +
       '<div class="offcard install"><span class="offic">' + INSTALL_ICON + '</span>' +
       '<div class="offtxt"><b>Installer l\'application (navigateur)</b><span>' + hint + '</span></div>' +
@@ -5513,7 +5516,16 @@
           THEME_ICONS.moon + ' Sombre</button>' +
         '<button type="button" class="dp-th' + (light ? ' on' : '') + '" data-th="light" aria-pressed="' + light + '">' +
           THEME_ICONS.sun + ' Clair</button>' +
-      '</div>';
+      '</div>' +
+      // Téléchargement de l'APK : partout sauf dans l'APK lui-même et sur iOS
+      // (l'APK ne s'y installe pas). Aussi offert en mode PWA installée, où la
+      // carte d'installation de l'accueil n'apparaît plus.
+      ((window.IS_APK || isIOS()) ? '' :
+        '<div class="dp-h">App Android</div>' +
+        '<a class="dp-apk" href="' + APK_URL + '" download>' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>' +
+          ' Télécharger l\'APK</a>' +
+        '<a class="dp-apk-how" href="apk.html">~180 Mo, Wi-Fi conseillé · Comment l\'installer</a>');
   }
   function initDisplay() {
     var b = $('#themeBtn'); if (!b) return;
