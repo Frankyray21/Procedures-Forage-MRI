@@ -1927,7 +1927,10 @@
     if (P3D[p.id]) {
       h += '<div class="sec"><h2><span class="h2ic h2ic-doc" aria-hidden="true">' + ICON.cube + '</span>Plancher en 3D</h2>' +
         '<a class="p3d-open" href="#/3d/' + esc(p.id) + '">' + ICON.cube + '<span><b>Voir en 3D</b>' +
-        '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher</small></span></a></div>';
+        '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher</small></span></a>' +
+        (P3D_VISITE[p.id] ? '<a class="p3d-open p3d-visite" href="' + esc(P3D_VISITE[p.id]) + '" target="_blank" rel="noopener">' + ICON.cube +
+          '<span><b>Visite 3D de la galerie</b><small>Le plancher complet dans la galerie, toujours la dernière version (s\'ouvre à part ; réseau requis la première fois)</small></span></a>' : '') +
+        '</div>';
     }
     // Appareil du gestionnaire (jeton GitHub enregistré) : raccourci d'ajout.
     if (ghTok()) {
@@ -2006,6 +2009,9 @@
      service worker garde ces fichiers sur l'appareil dès le premier affichage,
      pour la consultation hors ligne sous terre. */
   var P3D = { 'pro-dd-st-003': 'plancher-3d/outil.js' };
+  // Visite 3D complète (dépôt Visite-Plancher-MRI, site à part) : lien direct,
+  // donc toujours sa dernière version publiée.
+  var P3D_VISITE = { 'pro-dd-st-003': 'https://frankyray21.github.io/Visite-Plancher-MRI/' };
   var p3dFin = null, p3dJeton = 0;
   function fermer3D() {
     p3dJeton++;

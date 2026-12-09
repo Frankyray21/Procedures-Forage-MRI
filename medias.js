@@ -40,10 +40,10 @@ window.MEDIAS = {
   "videos": [
    {
     "id": "ddst003v1",
-    "src": "videos/pro-dd-st-003.mp4",
-    "poster": "images/videos/pro-dd-st-003.jpg",
-    "titre": "Fabrication du plancher étape par étape (animation 3D)",
-    "duree": "8 min 24 s"
+    "src": "videos/pro-dd-st-003-v2.mp4",
+    "poster": "images/videos/pro-dd-st-003-v2.jpg",
+    "titre": "Fabrication du plancher étape par étape (vidéo de la procédure, V2)",
+    "duree": "9 min 55 s"
    }
   ]
  }
