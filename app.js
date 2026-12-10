@@ -1827,10 +1827,11 @@
   // Légende des pastilles d'état, pour qu'un premier utilisateur les
   // comprenne : seulement les états présents dans la liste affichée, et
   // rien du tout tant qu'aucune procédure n'a d'état.
+  var PST_PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   function pstLegend(list) {
     var seen = {};
     list.forEach(function (p) { var m = /class="pst (\w+)"/.exec(procState(p)); if (m) seen[m[1]] = 1; });
-    var items = [['ok', ICON.check, 'Complétée'], ['todo', '', 'Quiz réussi — attestation à signer'], ['mid', '', 'Quiz en cours']]
+    var items = [['ok', ICON.check, 'Complétée'], ['todo', PST_PEN, 'Attestation à signer'], ['mid', '', 'Quiz en cours']]
       .filter(function (x) { return seen[x[0]]; });
     if (!items.length) return '';
     return '<div class="pst-leg" aria-hidden="true">' + items.map(function (x) {
@@ -1842,12 +1843,15 @@
     // Indicateur DISCRET (demande du propriétaire) : une petite pastille à
     // droite de la rangée au lieu des mots « Complétée / Pas complétée ».
     // Le sens reste dans l'infobulle et pour les lecteurs d'écran.
-    var dot = function (cls, lbl, inner) {
-      return '<span class="pst ' + cls + '" title="' + lbl + '" aria-label="' + lbl + '" role="img">' + (inner || '') + '</span>';
+    // Icônes choisies pour se comprendre sans légende : coche = fait,
+    // stylo = il reste à signer, anneau qui se remplit = progression du quiz.
+    var dot = function (cls, lbl, inner, sty) {
+      return '<span class="pst ' + cls + '" title="' + lbl + '" aria-label="' + lbl + '" role="img"' + (sty ? ' style="' + sty + '"' : '') + '>' + (inner || '') + '</span>';
     };
     if (attestInfo(p.id)) return dot('ok', 'Complétée (lecture attestée)', ICON.check);
-    if (hasQuiz && pqCompleted(p)) return dot('todo', 'Quiz réussi, attestation à signer');
-    if (pqGetBest(p.id)) return dot('mid', 'Quiz en cours');
+    if (hasQuiz && pqCompleted(p)) return dot('todo', 'Quiz réussi, attestation à signer', PST_PEN);
+    var b = pqGetBest(p.id);
+    if (b) return dot('mid', 'Quiz en cours (' + b.s + '/' + b.n + ')', '', '--p:' + Math.max(8, Math.round(100 * b.s / (b.n || 1))) + '%');
     return '';
   }
 
