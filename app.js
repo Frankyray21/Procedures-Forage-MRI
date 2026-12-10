@@ -1927,10 +1927,11 @@
     // Outil 3D du plancher (PRO-DD-ST-003) : étapes de construction une à une.
     if (P3D[p.id]) {
       h += '<div class="sec"><h2><span class="h2ic h2ic-doc" aria-hidden="true">' + ICON.cube + '</span>Plancher en 3D</h2>' +
-        '<a class="p3d-open" href="#/3d/' + esc(p.id) + '">' + ICON.cube + '<span><b>Voir en 3D</b>' +
-        '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher</small></span></a>' +
-        (P3D_VISITE[p.id] ? '<a class="p3d-open p3d-visite" href="' + esc(P3D_VISITE[p.id]) + '" target="_blank" rel="noopener">' + ICON.cube +
-          '<span><b>Visite 3D de la galerie</b><small>Le plancher complet dans la galerie, toujours la dernière version (s\'ouvre à part ; réseau requis la première fois)</small></span></a>' : '') +
+        (P3D_VISITE[p.id] ? '<a class="p3d-open" href="#/3d/' + esc(p.id) + '/visite">' + ICON.cube +
+          '<span><b>Voir en 3D</b><small>Le plancher et la galerie au complet, dernière version de la visite 3D (réseau requis)</small></span></a>' : '') +
+        '<a class="p3d-open' + (P3D_VISITE[p.id] ? ' p3d-visite' : '') + '" href="#/3d/' + esc(p.id) + '">' + ICON.cube +
+          '<span><b>' + (P3D_VISITE[p.id] ? 'Étapes de construction en 3D' : 'Voir en 3D') + '</b>' +
+          '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher (aussi hors ligne)</small></span></a>' +
         '</div>';
     }
     // Appareil du gestionnaire (jeton GitHub enregistré) : raccourci d'ajout.
@@ -2021,9 +2022,28 @@
   }
   function render3D(view, id) {
     fermer3D();
-    var src = P3D[id];
+    var visite = /\/visite$/.test(id);
+    if (visite) id = id.replace(/\/visite$/, '');
+    var src = visite ? P3D_VISITE[id] : P3D[id];
     if (!src) { location.replace('#/procedures'); return; }
     var retour = '#/p/' + id;
+    if (visite) {
+      // Visite 3D complète (site Visite-Plancher-MRI) affichée dans l'app :
+      // c'est toujours sa dernière version publiée.
+      document.documentElement.classList.add('p3d-on');
+      view.innerHTML = '<div class="p3d-hote"><div class="p3d p3d-vis">' +
+        '<div class="p3d-visbar"><a href="' + retour + '" class="p3d-visret">&larr; Retour à la fiche</a>' +
+        '<span>Visite 3D du plancher</span></div>' +
+        (navigator.onLine === false
+          ? '<div class="p3d-vue"><div class="p3d-msg err">La visite 3D demande une connexion Internet. Sans réseau, utilise « Étapes de construction en 3D » sur la fiche.</div></div>'
+          : '<iframe class="p3d-visframe" src="' + esc(src) + '" title="Visite 3D du plancher" allow="fullscreen; autoplay" allowfullscreen></iframe>') +
+        '</div></div>';
+      var ret = view.querySelector('.p3d-visret');
+      ret.addEventListener('click', function (e) {
+        if (prevFiche3D === retour) { e.preventDefault(); history.back(); }
+      });
+      return;
+    }
     var quitter = function () {
       // Retour à la fiche : par l'historique si on en vient (garde sa position).
       if (prevFiche3D === retour) history.back(); else location.hash = retour;

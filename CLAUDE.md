@@ -58,6 +58,12 @@ static content to Pages » se termine en succès, et le dire.
 
 ## Outil 3D du plancher (PRO-DD-ST-003)
 
+Le bouton principal « Voir en 3D » de la fiche ouvre `#/3d/pro-dd-st-003/visite` :
+le site Visite-Plancher-MRI (dernière version publiée) dans un cadre plein écran
+(`P3D_VISITE` dans `app.js`). Le second bouton « Étapes de construction en 3D »
+ouvre l'outil décrit ci-dessous (hors ligne).
+
+
 Bouton « Voir en 3D » de la fiche → route `#/3d/pro-dd-st-003`, module
 `plancher-3d/outil.js` chargé à la demande (three.js copié dans
 `vendor/three/`, pas de CDN). Textes et cadrages : `plancher-3d/etapes.js`.
