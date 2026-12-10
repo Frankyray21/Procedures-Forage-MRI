@@ -58,9 +58,12 @@ static content to Pages » se termine en succès, et le dire.
 
 ## Outil 3D du plancher (PRO-DD-ST-003)
 
-La fiche ne montre que cet outil (demande du propriétaire, 2026-12-09) : pas la
-visite complète de Visite-Plancher-MRI (galerie + équipement, ~120 Mo). Le
-`plancher.txt` de cette visite est d'ailleurs dérivé de `plancher.glb` d'ici.
+Choix du propriétaire (2026-12-10) : le bouton principal « Voir en 3D » ouvre
+`#/3d/pro-dd-st-003/visite`, la Visite-Plancher-MRI (dernière version publiée)
+dans un cadre plein écran, et choisit pour lui « Construire le plancher » (18
+étapes) sur sa première page (`P3D_VISITE` dans `app.js` ; même origine
+github.io, sinon l'accueil de la visite reste affiché). Le second bouton
+« 3D hors ligne » ouvre l'outil décrit ci-dessous.
 
 
 Bouton « Voir en 3D » de la fiche → route `#/3d/pro-dd-st-003`, module

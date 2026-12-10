@@ -1950,8 +1950,12 @@
     // Outil 3D du plancher (PRO-DD-ST-003) : étapes de construction une à une.
     if (P3D[p.id]) {
       h += '<div class="sec"><h2><span class="h2ic h2ic-doc" aria-hidden="true">' + ICON.cube + '</span>Plancher en 3D</h2>' +
-        '<a class="p3d-open" href="#/3d/' + esc(p.id) + '">' + ICON.cube + '<span><b>Voir en 3D</b>' +
-        '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher</small></span></a></div>';
+        (P3D_VISITE[p.id] ? '<a class="p3d-open" href="#/3d/' + esc(p.id) + '/visite">' + ICON.cube +
+          '<span><b>Voir en 3D</b><small>Construire le plancher en 18 étapes, dernière version de la Visite Plancher (réseau requis)</small></span></a>' : '') +
+        '<a class="p3d-open' + (P3D_VISITE[p.id] ? ' p3d-visite' : '') + '" href="#/3d/' + esc(p.id) + '">' + ICON.cube +
+          '<span><b>' + (P3D_VISITE[p.id] ? '3D hors ligne' : 'Voir en 3D') + '</b>' +
+          '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher (aussi hors ligne)</small></span></a>' +
+        '</div>';
     }
     // Appareil du gestionnaire (jeton GitHub enregistré) : raccourci d'ajout.
     if (ghTok()) {
@@ -2030,6 +2034,9 @@
      service worker garde ces fichiers sur l'appareil dès le premier affichage,
      pour la consultation hors ligne sous terre. */
   var P3D = { 'pro-dd-st-003': 'plancher-3d/outil.js' };
+  // Visite 3D complète (dépôt Visite-Plancher-MRI, site à part) : lien direct,
+  // donc toujours sa dernière version publiée.
+  var P3D_VISITE = { 'pro-dd-st-003': 'https://frankyray21.github.io/Visite-Plancher-MRI/' };
   var p3dFin = null, p3dJeton = 0;
   function fermer3D() {
     p3dJeton++;
@@ -2038,9 +2045,45 @@
   }
   function render3D(view, id) {
     fermer3D();
-    var src = P3D[id];
+    var visite = /\/visite$/.test(id);
+    if (visite) id = id.replace(/\/visite$/, '');
+    var src = visite ? P3D_VISITE[id] : P3D[id];
     if (!src) { location.replace('#/procedures'); return; }
     var retour = '#/p/' + id;
+    if (visite) {
+      var jetonV = ++p3dJeton;
+      // Visite 3D complète (site Visite-Plancher-MRI) affichée dans l'app :
+      // c'est toujours sa dernière version publiée.
+      document.documentElement.classList.add('p3d-on');
+      view.innerHTML = '<div class="p3d-hote"><div class="p3d p3d-vis">' +
+        '<div class="p3d-visbar"><a href="' + retour + '" class="p3d-visret">&larr; Retour à la fiche</a>' +
+        '<span>Construire le plancher en 3D</span></div>' +
+        (navigator.onLine === false
+          ? '<div class="p3d-vue"><div class="p3d-msg err">La visite 3D demande une connexion Internet. Sans réseau, utilise « Étapes de construction en 3D » sur la fiche.</div></div>'
+          : '<iframe class="p3d-visframe" src="' + esc(src) + '" title="Visite 3D du plancher" allow="fullscreen; autoplay" allowfullscreen></iframe>') +
+        '</div></div>';
+      // Même origine que le site (frankyray21.github.io) : on choisit pour
+      // l'utilisateur « Construire le plancher » sur la première page de la
+      // visite (comme son adresse #video). Ailleurs (APK) : la page d'accueil
+      // de la visite reste affichée, avec ce même choix.
+      var fr = view.querySelector('.p3d-visframe');
+      if (fr) fr.addEventListener('load', function () {
+        var essais = 0;
+        (function choisir() {
+          if (jetonV !== p3dJeton) return;
+          try {
+            var d = fr.contentDocument, b = d && d.getElementById('acc-construire'), acc = d && d.getElementById('accueil');
+            if (b && acc && !acc.hidden && b.offsetParent) { b.click(); return; }
+          } catch (e) { return; }     // autre origine : on laisse l'accueil
+          if (++essais < 120) setTimeout(choisir, 500);
+        })();
+      });
+      var ret = view.querySelector('.p3d-visret');
+      ret.addEventListener('click', function (e) {
+        if (prevFiche3D === retour) { e.preventDefault(); history.back(); }
+      });
+      return;
+    }
     var quitter = function () {
       // Retour à la fiche : par l'historique si on en vient (garde sa position).
       if (prevFiche3D === retour) history.back(); else location.hash = retour;
