@@ -2311,10 +2311,9 @@
       ' <span>Tu as déjà attesté cette procédure. Si tu as refait le quiz, atteste de nouveau : ' +
       'ton attestation sera mise à jour avec ta nouvelle note et ton temps de lecture.</span></p>' : '';
     return head + '<div class="scbody">' + again +
-      '<p class="attest-lead">Confirme que tu as <b>lu et compris</b> cette procédure.' +
-      (scoreTxt ? ' Ton résultat au quiz : <b class="attest-score">' + scoreTxt + '</b>.' : '') +
-      ' Tape ton nom (choisis-le dans la liste) et signe. En appuyant sur « Attester la lecture », ton temps de lecture' +
-      ' du document s\'affiche et tu confirmes l\'avoir lu et compris — ton attestation est enregistrée pour le suivi des formations.</p>' +
+      '<p class="attest-lead">Confirme que tu as <b>lu et compris</b> cette procédure.</p>' +
+      (scoreTxt ? '<div class="attest-res"><span>Ton résultat au quiz</span><b class="attest-score">' + scoreTxt + '</b></div>' : '') +
+      '<ol class="attest-steps"><li><b>1</b>Choisis ton nom</li><li><b>2</b>Signe</li><li><b>3</b>Atteste</li></ol>' +
       '<div class="attest-form">' +
         '<label class="attest-field"><span>Ton nom complet</span>' +
           '<input type="text" class="attest-name" placeholder="Prénom Nom" autocomplete="off" ' +
@@ -2332,6 +2331,7 @@
         '<button type="button" class="btn attest-btn attest-send">' +
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>' +
         ' Attester la lecture</button>' +
+        '<p class="attest-hint attest-note">Ton attestation est enregistrée pour le suivi des formations.</p>' +
         '<div class="attest-msg" aria-live="polite"></div>' +
       '</div></div></div>';
   }
