@@ -1777,8 +1777,8 @@
         (p.code ? '<span class="pcode">' + esc(p.code) + '</span>' : '') +
         '<span class="ptitle">' + esc(p.titre) + '</span>' +
         updBadge(p) +
-        procState(p) +
       '</div>' +
+      procState(p) +
       '<span class="parrow">' + ICON.arrow + '</span></a>';
   }
   /* ---------- aperçu au survol d'une rangée (souris seulement) ----------
@@ -1826,9 +1826,15 @@
   // gris = quiz commencé mais pas terminé. Rien = pas commencé.
   function procState(p) {
     var hasQuiz = !!(window.QUIZ_PROC && (window.QUIZ_PROC[p.id] || []).length);
-    if (attestInfo(p.id)) return '<span class="pstate2 ok">' + ICON.check + ' Complétée</span>';
-    if (hasQuiz && pqCompleted(p)) return '<span class="pstate2 todo">Pas complétée</span>';
-    if (pqGetBest(p.id)) return '<span class="pstate2 mid">Quiz en cours</span>';
+    // Indicateur DISCRET (demande du propriétaire) : une petite pastille à
+    // droite de la rangée au lieu des mots « Complétée / Pas complétée ».
+    // Le sens reste dans l'infobulle et pour les lecteurs d'écran.
+    var dot = function (cls, lbl, inner) {
+      return '<span class="pst ' + cls + '" title="' + lbl + '" aria-label="' + lbl + '" role="img">' + (inner || '') + '</span>';
+    };
+    if (attestInfo(p.id)) return dot('ok', 'Complétée (lecture attestée)', ICON.check);
+    if (hasQuiz && pqCompleted(p)) return dot('todo', 'Quiz réussi, attestation à signer');
+    if (pqGetBest(p.id)) return dot('mid', 'Quiz en cours');
     return '';
   }
 

@@ -1402,14 +1402,12 @@ footer b{color:var(--muted)}
 .lgrp-sub{font-family:inherit;font-size:inherit;font-weight:inherit;color:inherit;
   text-transform:inherit;letter-spacing:inherit}
 .lgrp-rows{display:grid;gap:.35rem;grid-template-columns:1fr}
-.pstate2{display:inline-flex;align-items:center;gap:.28rem;font-size:.72rem;font-weight:800;
-  letter-spacing:.02em;padding:.14rem .5rem;border-radius:999px;white-space:nowrap}
-.pstate2 svg{width:11px;height:11px}
-.pstate2.ok{color:#34d399;background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.4)}
-.pstate2.todo{color:#fbbf24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45)}
-.pstate2.mid{color:var(--dim);background:var(--card-2);border:1px solid var(--border)}
-:root[data-theme="light"] .pstate2.ok{color:#047857}
-:root[data-theme="light"] .pstate2.todo{color:#92400e;border-color:rgba(180,83,9,.45);background:rgba(180,83,9,.07)}
+.pst{flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;
+  border-radius:50%;box-sizing:border-box}
+.pst svg{width:10px;height:10px;stroke-width:3.4}
+.pst.ok{background:#10b981;color:#fff}
+.pst.todo{border:2px solid #f59e0b}
+.pst.mid{border:2px solid var(--dim);background:conic-gradient(var(--dim) 0 50%,transparent 0);opacity:.75}
 /* badge « Mise à jour » / « Nouvelle » : procédure révisée dans Airtable et
    pas encore ouverte sur CET appareil (voir updBadge dans app.js) */
 .pupd{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.02em;
