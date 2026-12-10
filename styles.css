@@ -1408,6 +1408,10 @@ footer b{color:var(--muted)}
 .pst.ok{background:#10b981;color:#fff}
 .pst.todo{border:2px solid #f59e0b}
 .pst.mid{border:2px solid var(--dim);background:conic-gradient(var(--dim) 0 50%,transparent 0);opacity:.75}
+.pst-leg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:0 0 .7rem;font-size:.78rem;color:var(--dim)}
+.pst-leg>span{display:inline-flex;align-items:center;gap:.4rem}
+.pst-leg .pst{width:14px;height:14px}
+.pst-leg .pst svg{width:9px;height:9px}
 /* badge « Mise à jour » / « Nouvelle » : procédure révisée dans Airtable et
    pas encore ouverte sur CET appareil (voir updBadge dans app.js) */
 .pupd{display:inline-flex;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.02em;

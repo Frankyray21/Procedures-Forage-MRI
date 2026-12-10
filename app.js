@@ -1541,7 +1541,7 @@
           '<div class="lgrp-rows">' + g.items.map(card).join('') + '</div></div>';
       }).join('');
     };
-    grid.innerHTML = groupsHTML(list);
+    grid.innerHTML = pstLegend(list) + groupsHTML(list);
   }
   // Classement : 'code' (DÉFAUT) = annuaire par famille de codes,
   // 'cat' = sections par tâche, 'mach' = sections par machine — au choix,
@@ -1824,6 +1824,19 @@
   // État de formation en toutes lettres (mêmes données locales que Mon suivi) :
   // vert = attestée ; ambre = quiz complété, il ne manque que l'attestation ;
   // gris = quiz commencé mais pas terminé. Rien = pas commencé.
+  // Légende des pastilles d'état, pour qu'un premier utilisateur les
+  // comprenne : seulement les états présents dans la liste affichée, et
+  // rien du tout tant qu'aucune procédure n'a d'état.
+  function pstLegend(list) {
+    var seen = {};
+    list.forEach(function (p) { var m = /class="pst (\w+)"/.exec(procState(p)); if (m) seen[m[1]] = 1; });
+    var items = [['ok', ICON.check, 'Complétée'], ['todo', '', 'Quiz réussi — attestation à signer'], ['mid', '', 'Quiz en cours']]
+      .filter(function (x) { return seen[x[0]]; });
+    if (!items.length) return '';
+    return '<div class="pst-leg" aria-hidden="true">' + items.map(function (x) {
+      return '<span><span class="pst ' + x[0] + '">' + x[1] + '</span>' + x[2] + '</span>';
+    }).join('') + '</div>';
+  }
   function procState(p) {
     var hasQuiz = !!(window.QUIZ_PROC && (window.QUIZ_PROC[p.id] || []).length);
     // Indicateur DISCRET (demande du propriétaire) : une petite pastille à
