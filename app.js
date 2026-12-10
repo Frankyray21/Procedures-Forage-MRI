@@ -1768,14 +1768,15 @@
   function card(p) {
     var col = catColor(p.categorie);
     // Rangée compacte : tout tient sur une ligne quand la place le permet
-    // (code, titre, tâche, état) et passe à la ligne sinon — rien n'est
-    // tronqué. Le liséré gauche porte la couleur de la tâche.
+    // (code, titre, état) et passe à la ligne sinon — rien n'est tronqué.
+    // Pas d'étiquette de tâche sur la rangée (liste épurée, demande du
+    // propriétaire) : la tâche se lit au liséré gauche, à sa couleur, et en
+    // titre de section dans le classement « Par tâche ».
     return '<a class="prow" href="#/p/' + esc(p.id) + '" style="--cat:' + col + '">' +
       '<div class="prow-main">' +
         (p.code ? '<span class="pcode">' + esc(p.code) + '</span>' : '') +
         '<span class="ptitle">' + esc(p.titre) + '</span>' +
         updBadge(p) +
-        '<span class="pcat"><i style="background:' + col + '"></i>' + esc(p.categorie) + '</span>' +
         procState(p) +
       '</div>' +
       '<span class="parrow">' + ICON.arrow + '</span></a>';

@@ -647,9 +647,6 @@ footer b{color:var(--muted)}
   color:var(--row-code);background:var(--bg-2);border:1px solid var(--border);border-radius:6px;padding:.12rem .38rem}
 .prow .prow-main{flex:1;min-width:0;display:flex;align-items:center;gap:.25rem .55rem;flex-wrap:wrap}
 .prow .ptitle{font-weight:700;font-size:.95rem;line-height:1.3;color:var(--strong)}
-.prow .pcat{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:.04em;color:var(--cat,var(--dim))}  /* le mot suit la couleur de sa pastille */
-.prow .pcat i{width:7px;height:7px;border-radius:50%;flex:none}
 .prow .parrow{flex:none;color:var(--accent-l);opacity:.7;display:flex}
 .prow:hover .parrow{opacity:1;transform:translateX(2px)}
 
@@ -1409,8 +1406,6 @@ footer b{color:var(--muted)}
 .pupd.add{color:#38bdf8;background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.5)}
 :root[data-theme="light"] .pupd{color:#b91c1c}
 :root[data-theme="light"] .pupd.add{color:#0369a1}
-.lgrp .pcat{display:none}  /* la section porte déjà le nom de la tâche */
-.lgrp.bycode .pcat{display:inline-flex}  /* par code : la section nomme la famille, la fiche rappelle sa tâche */
 /* bandeau hors ligne compact (en haut de la liste) */
 .offcard.slim{margin-top:1rem;padding:.65rem .9rem;gap:.8rem}
 .offcard.slim .offic{width:34px;height:34px}
@@ -1529,7 +1524,6 @@ footer b{color:var(--muted)}
   .prow .prow-main{display:block;line-height:1.42}
   .prow .pcode{font-size:.62rem;padding:.08rem .3rem;margin-right:.45rem}
   .prow .ptitle{font-size:.86rem;margin-right:.45rem}
-  .prow .pcat{margin-right:.45rem;text-transform:none;letter-spacing:0;font-weight:600}
   .prow .parrow{display:none}
   .lgrp-rows{gap:.28rem}
   /* sections */
@@ -1583,7 +1577,6 @@ footer b{color:var(--muted)}
   .prow{padding:.66rem .85rem .66rem .95rem;gap:.7rem}
   .prow .ptitle{font-size:1.18rem;line-height:1.28}
   .prow .pcode{font-size:.8rem;padding:.16rem .45rem}
-  .prow .pcat{font-size:.78rem}
   .lgrp-rows{gap:.45rem}
   .lgrp-h{font-size:1.28rem}
   .lgrp-h .ct{font-size:.86rem}
