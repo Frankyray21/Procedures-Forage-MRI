@@ -1879,6 +1879,7 @@ html[data-ts="145"]{font-size:145%}
 .p3d-open b{font-family:var(--font-display);font-size:1.25rem;font-weight:800;letter-spacing:.02em}
 .p3d-open small{font-size:.86rem;opacity:.92}
 .p3d-open.p3d-visite{margin-top:.7rem;background:#1f2937}
+.p3d-lien small{overflow-wrap:anywhere}
 .p3d-visbar{flex:0 0 auto;display:flex;align-items:center;gap:.8rem;padding:max(6px,env(safe-area-inset-top)) .8rem 6px;
   background:#0a0e14;border-bottom:1px solid rgba(255,255,255,.12);min-width:0}
 .p3d-visbar span{font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}

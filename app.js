@@ -1951,7 +1951,10 @@
     if (P3D[p.id]) {
       h += '<div class="sec"><h2><span class="h2ic h2ic-doc" aria-hidden="true">' + ICON.cube + '</span>Plancher en 3D</h2>' +
         (P3D_VISITE[p.id] ? '<a class="p3d-open" href="#/3d/' + esc(p.id) + '/visite">' + ICON.cube +
-          '<span><b>Voir en 3D</b><small>Construire le plancher en 18 étapes, dernière version de la Visite Plancher (réseau requis)</small></span></a>' : '') +
+          '<span><b>Voir en 3D</b><small>Construire le plancher en 18 étapes, dernière version de la Visite Plancher (réseau requis)</small></span></a>' +
+          '<a class="p3d-open p3d-visite p3d-lien" href="' + esc(P3D_VISITE[p.id]) + '" target="_blank" rel="noopener">' + ICON.open +
+          '<span><b>Ouvrir la Visite Plancher</b><small>Lien direct vers la page « Construire le plancher » du site (nouvel onglet) :<br>' +
+          esc(P3D_VISITE[p.id].replace(/^https:\/\//, '')) + '</small></span></a>' : '') +
         '<a class="p3d-open' + (P3D_VISITE[p.id] ? ' p3d-visite' : '') + '" href="#/3d/' + esc(p.id) + '">' + ICON.cube +
           '<span><b>' + (P3D_VISITE[p.id] ? '3D hors ligne' : 'Voir en 3D') + '</b>' +
           '<small>Les étapes de construction une à une, à consulter pendant qu\'on bâtit le plancher (aussi hors ligne)</small></span></a>' +
